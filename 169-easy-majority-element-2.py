@@ -1,17 +1,33 @@
 #!/usr/bin/env python3.14
 
 
-from pprint import pprint
+from rich import print
 
 
-class Solution(object):
+class Solution:
     # Problem 169
     # Follow-up: Could you solve the problem in linear time and in O(1) space?
+    #
+    # This solution solves the problem in O(N) time and O(1) space
     def majorityElement(self, nums):
         """
         :type nums: List[int]
         :rtype: int
         """
+
+        candidate = 0
+        count = 0
+
+        for n in nums:
+            if count == 0:
+                candidate = n
+
+            if n == candidate:
+                count += 1
+            else:
+                count -= 1
+
+        return candidate
 
 
 if __name__ == "__main__":
@@ -47,14 +63,14 @@ if __name__ == "__main__":
         actual = solution.majorityElement(nums)
 
         if actual == expected:
-            pprint(f"PASS - {nums}, {expected}")
+            print(f"[green]PASS[/green] - {nums}, {expected}")
         else:
-            pprint(f"FAIL - {nums}, Expected: {expected}, Got: {actual}")
+            print(f"[red]FAIL[/red] - {nums}, Expected: {expected}, Got: {actual}")
 
             failed_tests += 1
 
 
     if not failed_tests:
-        pprint("ALL PASS")
+        print("[bold green]ALL PASS[/bold green]")
     else:
-        pprint("FAILED")
+        print("[bold red]FAILED[/bold red]")
